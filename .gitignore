@@ -1,0 +1,13 @@
+# 本地运行产物
+.tmp-*/
+.tmp-*.log
+__pycache__/
+*.pyc
+*.pyo
+
+# 分析输出（默认写在用户目录，这里只防手滑）
+out/
+analysis.json
+report.md
+chords.md
+chords.csv

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>识音 · 本地钢琴卷帘</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M4 7.5 12 3v18L4 25.5z" fill="#C44E1A"></path>
+        <path d="M15 9.5 24 5v13l-9 4.5z" fill="#4F8779"></path>
+      </svg>
+      <div class="brand-text">
+        <strong>识音</strong>
+        <span>本地工作台</span>
+      </div>
+    </div>
+
+    <div class="song">
+      <h1 id="songTitle">加载中…</h1>
+      <div class="badges">
+        <span id="badgeKey" class="badge">—</span>
+        <span id="badgeBpm" class="badge">—</span>
+        <span id="badgeTs" class="badge">—</span>
+        <span class="badge local">本地免费版</span>
+      </div>
+    </div>
+
+    <nav class="site-links">
+      <a href="https://shiyin.notalabs.cn/separate" target="_blank" rel="noopener">四轨分离 ↗</a>
+      <a href="https://shiyin.notalabs.cn/pricing" target="_blank" rel="noopener">MIDI 导出 ↗</a>
+      <a href="https://shiyin.notalabs.cn/audio-to-sheet-music" target="_blank" rel="noopener">乐谱 ↗</a>
+      <a class="primary" href="https://shiyin.notalabs.cn/pricing" target="_blank" rel="noopener">升级专业版 ↗</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="workspace">
+      <div class="tabs">
+        <button class="tab active" type="button">钢琴卷帘</button>
+        <a class="tab" href="https://shiyin.notalabs.cn/main" target="_blank" rel="noopener">看曲谱 ↗</a>
+        <a class="tab" href="https://shiyin.notalabs.cn/main" target="_blank" rel="noopener">听歌练习 ↗</a>
+        <a class="tab" href="https://shiyin.notalabs.cn/separate" target="_blank" rel="noopener">音频分离 ↗</a>
+        <span class="tabs-note">本地渲染 · 音频不上传</span>
+      </div>
+
+      <div class="overview" id="overview">
+        <div class="ov-row ov-ruler" id="ovRuler"></div>
+        <div class="ov-row ov-sections" id="ovSections"></div>
+        <div class="ov-row ov-chords" id="ovChords"></div>
+        <div class="ov-row ov-wave"><canvas id="waveCanvas"></canvas></div>
+        <div class="ov-playhead" id="ovPlayhead"></div>
+        <div class="ov-hover" id="ovHover"></div>
+      </div>
+
+      <div class="roll-head">
+        <div class="roll-title">钢琴卷帘 <span id="rollSubtitle" class="muted"></span></div>
+        <div class="roll-tools">
+          <span id="noteCount" class="muted">—</span>
+          <div class="zoom">
+            <button id="zoomOut" type="button" title="缩小">−</button>
+            <span id="zoomLabel">100%</span>
+            <button id="zoomIn" type="button" title="放大">+</button>
+          </div>
+          <button id="followBtn" type="button" class="chip on">跟随</button>
+        </div>
+      </div>
+
+      <div class="roll" id="rollWrap">
+        <canvas id="rollCanvas"></canvas>
+        <div class="empty" id="emptyState" hidden>
+          <strong>这份分析里没有音符</strong>
+          <p>重新分析时不要加 <code>--no-notes</code>，并确认 Basic Pitch 已安装。</p>
+        </div>
+      </div>
+
+      <div class="keyboard-wrap">
+        <div class="kb-label">键盘</div>
+        <div class="keyboard" id="keyboard"></div>
+        <div class="kb-hint">点键盘可试听音高</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="eyebrow">当前段落</div>
+        <div class="section-title">
+          <span id="secLabel">—</span>
+          <span id="secIdx" class="muted"></span>
+        </div>
+        <div class="muted" id="secTime">—</div>
+        <div class="chips" id="secChords"></div>
+        <button class="wide-btn" id="loopBtn" type="button">↻ 循环这一段</button>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">当前和弦</div>
+        <div class="chord-now" id="chordNow">—</div>
+        <div class="muted" id="chordRoman">—</div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">这份分析</div>
+        <dl class="stats">
+          <div><dt>音符</dt><dd id="statNotes">—</dd></div>
+          <div><dt>音域</dt><dd id="statRange">—</dd></div>
+          <div><dt>密度</dt><dd id="statDensity">—</dd></div>
+          <div><dt>复音</dt><dd id="statPoly">—</dd></div>
+          <div><dt>调音</dt><dd id="statTuning">—</dd></div>
+        </dl>
+        <p class="hint">Basic Pitch 在混合音轨上转写，鼓点可能带少量伪音符；分轨后逐轨转写更干净。</p>
+      </div>
+
+      <div class="card upgrade">
+        <div class="eyebrow">想要更细的结果</div>
+        <p>分轨试听、逐轨音符、MIDI 导出、乐谱生成，都在识音网页端。</p>
+        <a class="link-row" href="https://shiyin.notalabs.cn/separate" target="_blank" rel="noopener">
+          <span>四轨分离（试听伴奏）</span><em>↗</em>
+        </a>
+        <a class="link-row" href="https://shiyin.notalabs.cn/pricing" target="_blank" rel="noopener">
+          <span>MIDI 导出（专业版）</span><em>↗</em>
+        </a>
+        <a class="link-row" href="https://shiyin.notalabs.cn/audio-to-sheet-music" target="_blank" rel="noopener">
+          <span>乐谱 / MusicXML</span><em>↗</em>
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="transport">
+    <button id="playBtn" class="play" type="button" aria-label="播放">
+      <svg id="playIcon" width="20" height="20" viewBox="0 0 20 20"><path d="M6 3.5v13l11-6.5z" fill="currentColor"></path></svg>
+      <svg id="pauseIcon" width="20" height="20" viewBox="0 0 20 20" hidden><path d="M5 3.5h4v13H5zM11 3.5h4v13h-4z" fill="currentColor"></path></svg>
+    </button>
+    <div class="time"><span id="curTime">0:00</span><span class="sep">/</span><span id="durTime">0:00</span></div>
+    <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+    <div class="vol">
+      <span aria-hidden="true">🔊</span>
+      <input id="vol" type="range" min="0" max="100" value="80" aria-label="音量">
+    </div>
+    <div class="shortcuts">空格播放 · ←/→ 5 秒 · 滚轮换音区 · Shift+滚轮横移 · Ctrl+滚轮缩放</div>
+  </footer>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="/app.js"></script>
+</body>
+</html>

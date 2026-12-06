@@ -1,0 +1,2 @@
+# 可选：Basic Pitch 音符转写（约 600 MB 的 TensorFlow，装完才能用 --notes）
+basic-pitch[tf]>=0.4.0

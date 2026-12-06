@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+# Shiyin skill launcher for macOS / Linux.
+set -eu
+SKILL_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+if [ -n "${SHIYIN_PYTHON:-}" ] && [ -x "${SHIYIN_PYTHON}" ]; then
+  PY="${SHIYIN_PYTHON}"
+elif [ -f "${HOME}/.shiyin/python.txt" ]; then
+  PY=$(cat "${HOME}/.shiyin/python.txt")
+elif command -v python3.11 >/dev/null 2>&1; then
+  PY=python3.11
+elif command -v python3.10 >/dev/null 2>&1; then
+  PY=python3.10
+elif command -v python3 >/dev/null 2>&1; then
+  PY=python3
+else
+  echo "[error] Python not found. Run install.sh or set SHIYIN_PYTHON." >&2
+  exit 4
+fi
+
+PYTHONIOENCODING=utf-8 PYTHONUNBUFFERED=1 exec "${PY}" "${SKILL_DIR}/scripts/shiyin.py" "$@"
