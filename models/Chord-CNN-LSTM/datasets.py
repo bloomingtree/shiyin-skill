@@ -93,7 +93,7 @@ def preprocess_jam_chordlab():
     # jam.activate_proxy('cqt',thread_number=-1)
     jam.append_extractor(JamsToChordLabs,'chordlab',cache_enabled=False)
     for entry in jam.entries:
-        entry.save('chordlab',R'D:\workplace\dataset\chord_data_1217\chordlab\%s.lab'%entry.name[4:])
+        entry.save('chordlab',R'./data/chordlab/%s.lab'%entry.name[4:])
 
 def create_billboard_dataset(chord_dict_name=DEFAULT_CHORD_DICT,raw=False):
     billboard=DataPool('billboard')

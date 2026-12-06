@@ -1,6 +1,6 @@
 """识音 Skill 命令行（纯标准库，任意 Python 3.6+ 可运行）。
 
-    shiyin analyze "D:\\Music\\某首歌.mp3"     # 本地免费分析
+    shiyin analyze "path/to/某首歌.mp3"     # 本地免费分析
     shiyin find "歌名"                          # 在曲库目录里找歌
     shiyin open separate                        # 打开识音官网对应页面
     shiyin doctor                               # 自检运行环境
@@ -827,7 +827,7 @@ def build_parser():
 
     config = sub.add_parser("config", help="查看/修改配置")
     config.add_argument("--init", action="store_true", help="写入默认配置")
-    config.add_argument("--set", action="append", help="修改配置，如 --set output_root=D:/out")
+    config.add_argument("--set", action="append", help="修改配置，如 --set output_root=out")
     config.set_defaults(func=cmd_config)
 
     doctor = sub.add_parser("doctor", help="自检运行环境")

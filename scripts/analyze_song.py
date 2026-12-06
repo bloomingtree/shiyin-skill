@@ -1,7 +1,7 @@
 """识音本地免费分析：一首歌 -> analysis.json / report.md / chords.md / chords.csv。
 
 用法（必须用带 librosa + torch 的 Python 3.10/3.11 运行）：
-    python analyze_song.py --audio "D:\\Music\\song.mp3" --out "D:\\out\\song"
+    python analyze_song.py --audio "path/to/song.mp3" --out "out/song"
 
 设计原则：
 - 只用本机开源模型，不调用识音云端、不消耗额度；

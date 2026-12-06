@@ -267,8 +267,8 @@ if __name__ == '__main__':
     slice_id=int(sys.argv[1])
     if(slice_id>=5 or slice_id<-1):
         raise Exception('Invalid input')
-    storage_x=FramedH5DataStorage('D:/jams_cqt')
-    storage_y=FramedH5DataStorage('D:/jams_xchord')
+    storage_x=FramedH5DataStorage('./data/jams_cqt')
+    storage_y=FramedH5DataStorage('./data/jams_xchord')
     storage_x.load_meta()
     song_count=storage_x.total_song_count
     if(0<=slice_id and slice_id<=5):

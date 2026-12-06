@@ -1,3 +1,4 @@
-SONIC_VISUALIZER_PATH="C:/Program Files (x86)/Sonic Visualiser/Sonic Visualiser.exe"
-SONIC_ANNOTATOR_PATH="C:/Program Files (x86)/Sonic Visualiser/annotator/sonic-annotator.exe"
-DEFAULT_DATA_STORAGE_PATH="E:/dataset/"
+# 本机工具路径（推理用不到），公开版本置空。
+SONIC_VISUALIZER_PATH = ""
+SONIC_ANNOTATOR_PATH = ""
+DEFAULT_DATA_STORAGE_PATH = "./data/"
